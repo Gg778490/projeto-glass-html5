@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt">    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tudo sobre Google Glass</title>
+    <link rel="stylesheet" href="_css/estilo.css">
+    <link rel="stylesheet" href="_css/form.css">
+</head>
+<script language="javascript" src="_javascript/funcoes.js"></script>
+<script>
+    function calc_total() {
+        var qtd = parseInt(document.getElementById('iQtd'))
+        tot = qtd * 250
+        document.getElementById('iTor').value = tot;
+    }
+</script>
+
+<body>
+    <div id="interface">
+        <header id="cabecalho">
+            <hgroup>
+            <h1>Google Glass</h1>
+            <h2>A revolução do Google está a chegar<h2>
+            </hgroup>
+            <img id="icone" src="_imagens/glass-oculos-preto-peq.png" alt="">
+            <nav id="menu">
+               <h1>Menu Principal</h1>
+                <ul>
+                    <li onmouseover="mudafoto('_imagens/home.png')" onmouseout="mudafoto('_imagens/glass-oculos-preto-peq.png')"><a href="index.html">Home</a> </li>
+                    <li onmouseover="mudafoto('_imagens/especificacoes.png')" onmouseout="mudafoto('_imagens/glass-oculos-preto-peq.png')"><a href="specs.html">Especificações</a></li>
+                    <li onmouseover="mudafoto('_imagens/fotos.png')" onmouseout="mudafoto('_imagens/glass-oculos-preto-peq.png')"><a href="fotos.html">Fotos</li>
+                    <li onmouseover="mudafoto('_imagens/multimidia.png')" onmouseout="mudafoto('_imagens/glass-oculos-preto-peq.png')"><a href="multimidia.html"></a>Multimídia</li>
+                    <li onmouseover="mudafoto('_imagens/contato.png')" onmouseout="mudafoto('_imagens/glass-oculos-preto-peq.png')"><a href="fale-conosco.html"></a>Fale conosco</li>
+                </ul>
+            </nav>
+        </header>
+        <section id="corpo-full">
+            <article id="noticia_principal">    
+                <header id="cabecalho-artigo">
+                    <hgroup>
+                        <h3>Fale conosco > Contato</h3>
+                        <h1>Formulário de Contacto</h1>
+                        <h2>por João Cruz</h2>
+                        <h3 class="direito">Atualizado em 05/março/2026</h3>
+                    </hgroup>
+                </header>
+
+                <form method="post" id="fContacto" action="mailto:off95555@gmail.com"
+                oniput="calc_total();">
+                <fieldset id="ultilizador">
+                    <legend>Identificação do Ultilizador</legend>
+                    <p><label for="iEmail">Nome: </label><input type="email"nome="tEmail"
+                        id="iEmail" size="20" maxlength="40"></p>
+                        <p><label for="iSenha">Senha: </label><input type="password"nome="tSenha"
+                            id="iSenha" size="8" maxlength="8" placeholder="8 digitos"></p>
+                        <fieldset id="isexo">
+                            <legend>Sexo</legend>
+                            <input type="radio" name="tSexo" id="iMasc" checked/><label 
+                            for="iMasc">Masculino</label>
+                            <input type="radio" name="tSexo" id="iMasc" checked/><label 
+                            for="iFem">Feminino</label>
+                        </fieldset>
+                        <p>Data de Nascimento <input type="date" name="tData" id="iData"></p>
+                        
+                    </fieldset>
+
+                    <fieldset id="iEndereço">
+                        <legend>Endereço do Ultilizador</legend>
+                        <p><label for="iRua">Morada: </label>
+                            <input type="text" name="tRua" id="iRua" size="13" maxlength="80" placeholder="Rua, Av, Trav, ..."></p>
+                            <p><label for="iNum">Número: </label><input type="number" name="tNum" id="iNum" min="0" max="9999"></p>
+                            <p><label for="iDist">Distrito: </label>
+                            <select name="tDist" id="iDist">
+                                <optgroup label="Região Centro">
+                                <option value="Avr">Aveiro</option>
+                                <option value="Grd">Guarda</option>
+                                <option value="Cbr">Coimbra</option>
+                                <option value="Cb">Castelo Branco</option>
+                                <option value=""></option>
+                                <option value=""></option>
+                                </optgroup>
+                                <optgroup label="Região Centro">
+                                <option value="Avr">Aveiro</option>
+                                <option value="Grd">Guarda</option>
+                                <option value="Cbr">Coimbra</option>
+                                <option value="Cb">Castelo Branco</option>
+                                <option value=""></option>
+                                <option value=""></option>
+                                </optgroup>
+                                <optgroup label="Região de Lisboa e Vale do Tejo">
+                                <option value="Lba">Lisboa</option>
+                                <option value="Str" selected>Santarém</option>
+                                <option value="Stb">Setúbal</option>                        
+                                </optgroup>
+                            </select></p>
+                            <p><label for="iCid">Cidade: </label>
+                                <input type="text" name="tCid" id="iCid" maxlength="40" size="20" placeholder="Nome da tua Cidade" list="cidade"></p>
+                                <datalist id="cidade"></datalist>
+                    </fieldset>
+                    <fieldset id="iMensagem">
+                        <legend>Mensagem do ultilizador</legend>
+                        <p><label for="iUrg">Grau de Urgência</label>Min. <input type="range" name="tUrg" id="iUrg" min="0" max="10" step="2">Máx. </p>
+                    </fieldset>
+                    <fieldset id="iPedido">
+                        <legend>Quero um Goggle Glass</legend>
+                        <p><input type="checkbox" name="tPed" id="iPed" checked><label for="iPed">Gostaria de adquirir um Goggle 
+                            Glass quando disponível</label></p>
+                            <p><label for="iCor">Cor: </label><input type="number" name="tCor" id="iCor" value="#0000FF"></p>
+                            <p><label for="iQtd">Quantidade: </label><input type="number"
+                                name="tQtd" min="0" max="5" value="0"></p>
+                                <p><label for="iTot">Preço Total: €</label><input type="text" name="tTot" id="iTot" placeholder="Total a Pagar" readonly></p>
+                    </fieldset>
+
+ <footer id="rodape">
+            <p> Copyright &copy;2026 - by João Cruz <br>
+            <a href="https://facebook.com"> Facebook</a> |  <a href="https://x.com">X</a>
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
